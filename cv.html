@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harshini Patel K M - Resume</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+            animation: backgroundShift 15s ease infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+            50% { background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 18px 45px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 35px;
+            cursor: pointer;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .download-btn:hover:before {
+            left: 100%;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .resume {
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 60px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-banner:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header-banner:after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .photo-container {
+            flex-shrink: 0;
+            position: relative;
+            animation: photoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes photoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .photo-container:before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #fff, transparent);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .profile-photo {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 6px solid rgba(255,255,255,0.4);
+            object-fit: cover;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05);
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .header-text h1 {
+            font-size: 46px;
+            margin-bottom: 12px;
+            font-weight: 800;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            letter-spacing: -1px;
+            animation: slideInLeft 0.6s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .header-text .title {
+            font-size: 21px;
+            margin-bottom: 25px;
+            opacity: 0.98;
+            font-weight: 600;
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 14px;
+            animation: slideInLeft 1s ease;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.25);
+            padding: 10px 18px;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .contact-info span:hover {
+            background: rgba(255,255,255,0.35);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .resume-body {
+            padding: 55px 60px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section h2 {
+            font-size: 28px;
+            color: #667eea;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid transparent;
+            background: linear-gradient(to right, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            border-radius: 2px;
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.4);
+        }
+
+        .summary {
+            color: #555;
+            line-height: 1.9;
+            text-align: justify;
+            font-size: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e9f2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary:before {
+            content: '💡';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 40px;
+            opacity: 0.1;
+        }
+
+        .education-item, .project-item, .cert-item, .workshop-item {
+            margin-bottom: 20px;
+            padding: 22px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fc 100%);
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .education-item:hover, .project-item:hover, .cert-item:hover, .workshop-item:hover {
+            transform: translateX(10px) translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+            border-left-color: #764ba2;
+        }
+
+        .education-item:before, .project-item:before {
+            content: '🎓';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            opacity: 0.15;
+        }
+
+        .project-item:before {
+            content: '🚀';
+        }
+
+        .education-item h3, .project-item h3, .cert-item h3, .workshop-item h3 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            background: linear-gradient(to right, #333, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .meta {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .description ul {
+            margin-left: 20px;
+            margin-top: 12px;
+        }
+
+        .description li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 5px;
+        }
+
+        .description li:before {
+            content: '▸';
+            color: #764ba2;
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e9f2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-category:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            transition: all 0.5s ease;
+            transform: scale(0);
+        }
+
+        .skill-category:hover:before {
+            transform: scale(1);
+        }
+
+        .skill-category:hover {
+            border-color: #667eea;
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .skill-category h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-category ul {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-category li {
+            color: #555;
+            padding: 8px 0;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category li:before {
+            content: "◆ ";
+            color: #764ba2;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .skill-category:hover li {
+            transform: translateX(5px);
+        }
+
+        .achievements-list {
+            color: #555;
+            line-height: 2.2;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fc 100%);
+            padding: 25px 25px 25px 45px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .achievements-list li {
+            margin-bottom: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .achievements-list li:hover {
+            background: rgba(102, 126, 234, 0.05);
+            transform: translateX(5px);
+        }
+
+        .soft-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .soft-skills span {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .soft-skills span:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .soft-skills span:hover:before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .soft-skills span:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .mini-projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .mini-project-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e9f2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #764ba2;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mini-project-card:before {
+            content: '💻';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 35px;
+            opacity: 0.1;
+        }
+
+        .mini-project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(118, 75, 162, 0.3);
+            border-left-color: #667eea;
+        }
+
+        .mini-project-card h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .mini-project-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .hobbies-list {
+            color: #555;
+            line-height: 1.9;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fc 100%);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .hobbies-list .hobby-item {
+            margin-bottom: 18px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .hobbies-list .hobby-item:hover {
+            background: rgba(102, 126, 234, 0.05);
+            transform: translateX(5px);
+        }
+
+        .hobbies-list .hobby-item strong {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 16px;
+        }
+
+        .languages-list {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .languages-list span {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f7fa 100%);
+            padding: 12px 25px;
+            border-radius: 30px;
+            color: #555;
+            font-weight: 600;
+            border: 3px solid #667eea;
+            transition: all 0.4s ease;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.1);
+        }
+
+        .languages-list span:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .declaration {
+            color: #555;
+            font-style: italic;
+            font-size: 14px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e9f2 100%);
+            padding: 20px 25px;
+            border-radius: 15px;
+            border-left: 5px solid #764ba2;
+            box-shadow: 0 5px 20px rgba(118, 75, 162, 0.1);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                animation: none;
+            }
+            .download-btn {
+                display: none;
+            }
+            .resume {
+                box-shadow: none;
+            }
+            .header-banner {
+                padding: 30px 40px;
+            }
+            .resume-body {
+                padding: 30px 40px;
+            }
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-banner {
+                padding: 40px 20px;
+            }
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-text h1 {
+                font-size: 36px;
+            }
+            .contact-info {
+                justify-content: center;
+            }
+            .resume-body {
+                padding: 40px 20px;
+            }
+            .profile-photo {
+                width: 140px;
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="download-btn" onclick="downloadPDF()">📥 Download Resume as PDF</button>
+        
+        <div class="resume" id="resume">
+            <div class="header-banner">
+                <div class="header-content">
+                    <div class="photo-container">
+                        <img src="harsh.jpg" class="profile-photo">                     </div>
+                    <div class="header-text">
+                        <h1>Harshini Patel K M</h1>
+                        <div class="title">3rd Year B.E. Computer Science & Engineering</div>
+                        <div class="contact-info">
+                            <span>📧 hemithapatel@gmail.com</span>
+                            <span>📱 +91-9901950949</span>
+                            <span>📍 Hassan, Karnataka</span>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resume-body">
+                <div class="section">
+                    <h2>Career Objective</h2>
+                    <div class="summary">
+                        Motivated and detail-oriented Computer Science engineering student seeking internship opportunities to apply technical skills in software development, problem-solving, and innovative engineering solutions. Eager to contribute to real-world projects and strengthen practical exposure to modern technologies.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Education</h2>
+                    <div class="education-item">
+                        <h3>Bachelor of Engineering – Computer Science & Engineering</h3>
+                        <div class="meta">Malnad College of Engineering | 2023 – Present | CGPA: 8.00</div>
+                    </div>
+                    <div class="education-item">
+                        <h3>Higher Secondary (12th Standard)</h3>
+                        <div class="meta">Brigade PU College | 2022 | Percentage: 76%</div>
+                    </div>
+                    <div class="education-item">
+                        <h3>SSLC (10th Standard)</h3>
+                        <div class="meta">CKS High School | 2020 | Percentage: 90%</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Technical Skills</h2>
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <h4>Programming</h4>
+                            <ul>
+                                <li>C, C++</li>
+                                <li>Java</li>
+                                <li>Python</li>
+                                <li>JavaScript</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <h4>Web Technologies</h4>
+                            <ul>
+                                <li>HTML, CSS</li>
+                               
+                              
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <h4>Database</h4>
+                            <ul>
+                                <li>MySQL</li>
+                               
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <h4>Tools & Platforms</h4>
+                            <ul>
+                                <li>Git, GitHub</li>
+                                <li>VS Code</li>
+                                
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <h4>Core Subjects</h4>
+                            <ul>
+                                <li>Data Structures</li>
+                                <li>OOP, DBMS</li>
+                                <li>Operating Systems</li>
+                                <li>Computer Networks</li>
+                                <li>Algorithms</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Projects</h2>
+                    <div class="project-item">
+                        <h3>1. Portable ECG Monitoring System</h3>
+                        <div class="meta">Team Project – 4 Members</div>
+                        <div class="description">
+                            <ul>
+                              
+                                <li>Designed dashboard for displaying ECG waveforms</li>
+                                <li>Responsible for software integration and data visualization module</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h3>2. Smart Door Lock Using RFID</h3>
+                        <div class="description">
+                            <ul>
+                                <li>Designed an RFID-based smart door locking system for secure access control</li>
+                                <li>Implemented RFID authentication and microcontroller-based locking mechanism</li>
+                                <li>Enhanced security and reduced manual key dependency</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="project-item">
+                        <h3>3. Personal Portfolio Website</h3>
+                        <div class="description">
+                            <ul>
+                                <li>Designed and developed a responsive website using HTML, CSS, JavaScript</li>
+                                <li>Showcases resume, projects, and GitHub links</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="section">
+                    <h2>Internships / Workshops</h2>
+                    <div class="workshop-item">
+                        <h3>Workshop on Python Programming</h3>
+                        <div class="meta">Malnad College Of Engineering</div>
+                    </div>
+                    <div class="workshop-item">
+                        <h3>IoT Bootcamp</h3>
+                        <div class="meta">Hands-on training with sensors & Arduino</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Achievements</h2>
+                    <ul class="achievements-list">
+                        <li>🏆 Won <strong>3rd Prize</strong> in <strong>National Level IUCEE Hackathon 2024</strong></li>
+                        <li>📚 Completed NPTEL courses in <strong>Cloud Computing</strong> and <strong>Competitive Programming</strong></li>
+                        <li>🎓 Secured distinction in college academics</li>
+                    </ul>
+                </div>
+
+                
+
+                <div class="section">
+                    
+                    <div class="soft <div class="section">
+                    <h2>Soft Skills</h2>
+                    <div class="soft-skills">
+                        <span>Communication</span>
+                        <span>Problem Solving</span>
+                        <span>Teamwork</span>
+                        <span>Leadership</span>
+                        <span>Time Management</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Hobbies & Interests</h2>
+                    <div class="hobbies-list">
+                        <div class="hobby-item">
+                            <strong>🎵 Singing & Classical Music Enthusiast</strong> – Passionate about Indian classical and devotional music; actively practice traditional singing forms connected with ancient arts and spiritual heritage.
+                        </div>
+                        <div class="hobby-item">
+                            <strong>🏛️ Cultural & Ancient Arts Appreciation</strong> – Deep interest in exploring ancient Indian art forms, temple architecture, mythology, and traditional knowledge systems.
+                        </div>
+                        <div class="hobby-item">
+                            <strong>📸 Photography</strong> – Enjoy creative photography, especially nature, cultural events, and architectural subjects; skilled in capturing aesthetic compositions.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Languages</h2>
+                    <div class="languages-list">
+                        <span>English</span>
+                        <span>Hindi</span>
+                        <span>Kannada</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Declaration</h2>
+                    <div class="declaration">
+                        I hereby declare that the above information is true to the best of my knowledge.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <script>
+    function downloadPDF() {
+        const element = document.getElementById('resume');
+        const opt = {
+            margin: 0,
+            filename: 'Harshini_Patel_KM_Resume.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(element).save();
+    }
+</script>
+
+</body>
+</html>
